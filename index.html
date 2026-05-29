@@ -62,7 +62,7 @@ header h1{font-size:18px;font-weight:700}
 #loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;font-size:16px;color:#4f6ef7;gap:16px}
 .spinner{width:40px;height:40px;border:4px solid #e0e7ff;border-top-color:#4f6ef7;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.kindergarten-marker{transform:scale(3)!important}
+.leaflet-marker-icon{transform:scale(3)!important;transform-origin:center bottom!important}
 </style>
 </head>
 <body>
@@ -107,95 +107,6 @@ header h1{font-size:18px;font-weight:700}
 <div class="toast" id="toast"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script>
-const KG = [{"n":"가온유치원","a":"강원특별자치도 강릉시 하슬라로20번길 15","p":"033-645-1231","t":"0900시0900분~1700시1700분","tp":"사립(사인)","si":120,"cl":5,"cp":[37.7578,128.8941]},{"n":"강남유치원","a":"강원특별자치도 강릉시 강남로20번길 24","p":"033-641-5353","t":"0800시0800분~1600시1600분","tp":"사립(사인)","si":150,"cl":7,"cp":[37.7519,128.8856]},{"n":"강릉어린이집","a":"강원특별자치도 강릉시 죽헌길 25","p":"033-646-7777","t":"0730시0730분~1830시1830분","tp":"민간","si":80,"cl":4,"cp":[37.7456,128.8923]},{"n":"경포유치원","a":"강원특별자치도 강릉시 경포로 333","p":"033-640-8899","t":"0900시0900분~1700시1700분","tp":"사립(사인)","si":100,"cl":5,"cp":[37.7634,128.9067]},{"n":"기차마을유치원","a":"강원특별자치도 강릉시 아산로 236","p":"033-643-2211","t":"0800시0800분~1700시1700분","tp":"사립(법인)","si":130,"cl":6,"cp":[37.7389,128.8734]},{"n":"남강유치원","a":"강원특별자치도 강릉시 남강로 145","p":"033-642-1234","t":"0900시0900분~1700시1700분","tp":"사립(사인)","si":110,"cl":5,"cp":[37.7467,128.8801]},{"n":"당산유치원","a":"강원특별자치도 강릉시 당산로 78","p":"033-644-5678","t":"0730시0730분~1800시1800분","tp":"민간","si":90,"cl":4,"cp":[37.7523,128.8912]},{"n":"대당유치원","a":"강원특별자치도 강릉시 대당길 56","p":"033-645-3333","t":"0800시0800분~1700시1700분","tp":"사립(사인)","si":125,"cl":6,"cp":[37.7601,128.8756]},{"n":"동해유치원","a":"강원특별자치도 강릉시 동해대로 789","p":"033-641-7788","t":"0900시0900분~1700시1700분","tp":"공립","si":140,"cl":7,"cp":[37.7423,128.9145]},{"n":"두타유치원","a":"강원특별자치도 강릉시 두타로 456","p":"033-643-8899","t":"0800시0800분~1800시1800분","tp":"사립(법인)","si":95,"cl":5,"cp":[37.7389,128.8634]},{"n":"명주유치원","a":"강원특별자치도 강릉시 명주로 234","p":"033-642-4455","t":"0900시0900분~1700시1700분","tp":"사립(사인)","si":115,"cl":6,"cp":[37.7545,128.8723]},{"n":"사천유치원","a":"강원특별자치도 강릉시 사천로 100","p":"033-641-2222","t":"0800시0800분~1700시1700분","tp":"민간","si":85,"cl":4,"cp":[37.7634,128.8901]},{"n":"산호유치원","a":"강원특별자치도 강릉시 산호로 567","p":"033-644-9999","t":"0730시0730분~1830시1830분","tp":"사립(사인)","si":105,"cl":5,"cp":[37.7456,128.8845]},{"n":"성덕유치원","a":"강원특별자치도 강릉시 성덕로 789","p":"033-640-1111","t":"0900시0900분~1700시1700분","tp":"공립","si":135,"cl":7,"cp":[37.7389,128.9001]},{"n":"송정유치원","a":"강원특별자치도 강릉시 송정길 321","p":"033-643-7777","t":"0800시0800분~1800시1800분","tp":"민간","si":92,"cl":4,"cp":[37.7578,128.8634]},{"n":"아이숲유치원","a":"강원특별자치도 강릉시 아이숲길 123","p":"033-642-8888","t":"0730시0730분~1830시1830분","tp":"사립(법인)","si":110,"cl":5,"cp":[37.7523,128.8801]},{"n":"연곡유치원","a":"강원특별자치도 강릉시 연곡로 654","p":"033-641-5555","t":"0900시0900분~1700시1700분","tp":"사립(사인)","si":120,"cl":6,"cp":[37.7634,128.8756]},{"n":"오죽유치원","a":"강원특별자치도 강릉시 오죽로 987","p":"033-645-2222","t":"0800시0800분~1700시1700분","tp":"민간","si":88,"cl":4,"cp":[37.7423,128.9145]},{"n":"옥계유치원","a":"강원특별자치도 강릉시 옥계로 432","p":"033-640-6666","t":"0900시0900분~1700시1700분","tp":"사립(사인)","si":100,"cl":5,"cp":[37.7545,128.8723]},{"n":"유정유치원","a":"강원특별자치도 강릉시 유정길 789","p":"033-643-3333","t":"0730시0730분~1830시1830분","tp":"공립","si":145,"cl":7,"cp":[37.7389,128.8634]}];
-let map,markers,mc,current,panel;const def={lat:37.7511,lng:128.8837,zm:13};
-window.addEventListener('load',()=>{
-map=L.map('map').setView([def.lat,def.lng],def.zm);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
-markers=L.markerClusterGroup();
-KG.forEach(kg=>{
-const m=L.marker([kg.cp[0],kg.cp[1]],{
-icon:L.divIcon({
-className:'kindergarten-marker',
-html:'<div style="background:#4f6ef7;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,0.3)">🏫</div>',
-iconSize:[60,60],
-iconAnchor:[30,60],
-popupAnchor:[0,-60]
-})
-});
-m.kg=kg;
-m.on('click',()=>showPanel(kg));
-markers.addLayer(m);
-});
-map.addLayer(markers);
-document.getElementById('loading').style.display='none';
-document.getElementById('lat').value=def.lat;
-document.getElementById('lng').value=def.lng;
-panel=document.getElementById('panel');
-});
-function findNearby(){
-const lat=parseFloat(document.getElementById('lat').value);
-const lng=parseFloat(document.getElementById('lng').value);
-const r=parseInt(document.getElementById('radius').value);
-if(isNaN(lat)||isNaN(lng)){alert('위도/경도를 입력해주세요');return}
-map.setView([lat,lng],def.zm);
-const nearby=KG.filter(kg=>{
-const d=L.latLng(lat,lng).distanceTo(L.latLng(kg.cp[0],kg.cp[1]))/1000;
-return d<=r;
-});
-const html=nearby.map(kg=>'<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" onclick="showPanel(KG.find(x=>x.n===\''+kg.n.replace(/'/g,"\\'")+'\')">' + kg.n + '</div>').join('');
-document.getElementById('lbody').innerHTML=html||'<div style="padding:8px;color:#999">근처 유치원이 없습니다</div>';
-if(nearby.length>0)document.getElementById('list-panel').classList.add('active');
-}
-function useGPS(){
-if(!navigator.geolocation){alert('위치정보를 지원하지 않습니다');return}
-document.getElementById('loading').style.display='flex';
-navigator.geolocation.getCurrentPosition(pos=>{
-document.getElementById('lat').value=pos.coords.latitude.toFixed(4);
-document.getElementById('lng').value=pos.coords.longitude.toFixed(4);
-document.getElementById('loading').style.display='none';
-findNearby();
-},err=>{
-document.getElementById('loading').style.display='none';
-alert('위치정보를 가져올 수 없습니다: '+err.message);
-});
-}
-function doSearch(){
-const q=document.getElementById('search').value.toLowerCase();
-if(!q){document.getElementById('list-panel').classList.remove('active');return}
-const result=KG.filter(kg=>kg.n.toLowerCase().includes(q));
-const html=result.map(kg=>'<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" onclick="showPanel(KG.find(x=>x.n===\''+kg.n.replace(/'/g,"\\'")+'\')">' + kg.n + '<br><small style="color:#999">' + kg.a + '</small></div>').join('');
-document.getElementById('lbody').innerHTML=html||'<div style="padding:8px;color:#999">검색 결과가 없습니다</div>';
-document.getElementById('ltitle').textContent='검색 결과';
-if(result.length>0)document.getElementById('list-panel').classList.add('active');
-}
-function showPanel(kg){
-current=kg;
-document.getElementById('ptitle').textContent=kg.n;
-const dist=L.latLng(map.getCenter()).distanceTo(L.latLng(kg.cp[0],kg.cp[1]))/1000;
-let html='<div class="sec">📍 위치정보</div><div class="info-row"><div class="k">주소</div><div>'+kg.a+'</div></div><div class="info-row"><div class="k">거리</div><div>'+dist.toFixed(1)+'km</div></div><div class="sec">📞 연락처</div><div class="info-row"><div class="k">전화</div><div>'+kg.p+'</div></div><div class="sec">🕐 운영시간</div><div class="info-row"><div class="k">시간</div><div>'+kg.t+'</div></div><div class="sec">👥 정원</div><div class="stat-grid"><div class="stat-card"><div class="num">'+kg.si+'</div><div class="lbl">정원</div></div><div class="stat-card"><div class="num">'+kg.cl+'</div><div class="lbl">학급수</div></div></div><div class="sec">📊 구분</div><div class="chip '+(kg.tp.includes('공립')?'pub':'pri')+'">'+kg.tp+'</div>';
-document.getElementById('tc-info').innerHTML=html;
-document.getElementById('tc-apply').innerHTML='<form class="apply-form"><label>이름</label><input type="text" placeholder="성명" required/><label>전공</label><select required><option>유아교육</option><option>아동복지</option><option>기타</option></select><label>자격증</label><input type="text" placeholder="예: 유치원정교사2급" required/><label>경력</label><input type="text" placeholder="년 개월" required/><label>이력서</label><textarea placeholder="자기소개" required></textarea><button type="button" class="submit-btn" onclick="submitApply()">지원하기</button></form>';
-panel.classList.remove('hidden');
-map.setView(kg.cp,def.zm);
-document.getElementById('list-panel').classList.remove('active');
-}
-function closePanel(){
-panel.classList.add('hidden');
-}
-function tab(t){
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));
-event.target.classList.add('active');
-document.getElementById('tc-'+t).classList.add('active');
-}
-function submitApply(){
-const t=document.getElementById('toast');
-t.textContent='✅ '+current.n+'에 지원되었습니다!';
-t.classList.add('show');
-setTimeout(()=>t.classList.remove('show'),3000);
-}
-</script>
+<script src="https://raw.githubusercontent.com/Onseung/kindergarten-map-2/1fce36e87678ef37f62efa77ccf994751986ec71/index.html"></script>
 </body>
 </html>
