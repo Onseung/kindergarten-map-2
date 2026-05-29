@@ -62,7 +62,7 @@ header h1{font-size:18px;font-weight:700}
 #loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;font-size:16px;color:#4f6ef7;gap:16px}
 .spinner{width:40px;height:40px;border:4px solid #e0e7ff;border-top-color:#4f6ef7;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.leaflet-marker-icon{transform:scale(3)!important;transform-origin:center bottom!important}
+.kindergarten-marker{transform:scale(3)!important}
 </style>
 </head>
 <body>
@@ -118,7 +118,7 @@ KG.forEach(kg=>{
 const m=L.marker([kg.cp[0],kg.cp[1]],{
 icon:L.divIcon({
 className:'kindergarten-marker',
-html:`<div style="background:#4f6ef7;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,0.3)">🏫</div>`,
+html:'<div style="background:#4f6ef7;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,0.3)">🏫</div>',
 iconSize:[60,60],
 iconAnchor:[30,60],
 popupAnchor:[0,-60]
@@ -144,7 +144,7 @@ const nearby=KG.filter(kg=>{
 const d=L.latLng(lat,lng).distanceTo(L.latLng(kg.cp[0],kg.cp[1]))/1000;
 return d<=r;
 });
-const html=nearby.map(kg=>`<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" onclick="showPanel(KG.find(x=>x.n==='${kg.n.replace(/'/g,"\\'")}')">${kg.n}</div>`).join('');
+const html=nearby.map(kg=>'<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" onclick="showPanel(KG.find(x=>x.n===\''+kg.n.replace(/'/g,"\\'")+'\')">' + kg.n + '</div>').join('');
 document.getElementById('lbody').innerHTML=html||'<div style="padding:8px;color:#999">근처 유치원이 없습니다</div>';
 if(nearby.length>0)document.getElementById('list-panel').classList.add('active');
 }
@@ -165,7 +165,7 @@ function doSearch(){
 const q=document.getElementById('search').value.toLowerCase();
 if(!q){document.getElementById('list-panel').classList.remove('active');return}
 const result=KG.filter(kg=>kg.n.toLowerCase().includes(q));
-const html=result.map(kg=>`<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" onclick="showPanel(KG.find(x=>x.n==='${kg.n.replace(/'/g,"\\'")}')">${kg.n}<br><small style="color:#999">${kg.a}</small></div>`).join('');
+const html=result.map(kg=>'<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" onclick="showPanel(KG.find(x=>x.n===\''+kg.n.replace(/'/g,"\\'")+'\')">' + kg.n + '<br><small style="color:#999">' + kg.a + '</small></div>').join('');
 document.getElementById('lbody').innerHTML=html||'<div style="padding:8px;color:#999">검색 결과가 없습니다</div>';
 document.getElementById('ltitle').textContent='검색 결과';
 if(result.length>0)document.getElementById('list-panel').classList.add('active');
@@ -174,38 +174,9 @@ function showPanel(kg){
 current=kg;
 document.getElementById('ptitle').textContent=kg.n;
 const dist=L.latLng(map.getCenter()).distanceTo(L.latLng(kg.cp[0],kg.cp[1]))/1000;
-let html=`
-<div class="sec">📍 위치정보</div>
-<div class="info-row"><div class="k">주소</div><div>${kg.a}</div></div>
-<div class="info-row"><div class="k">거리</div><div>${dist.toFixed(1)}km</div></div>
-<div class="sec">📞 연락처</div>
-<div class="info-row"><div class="k">전화</div><div>${kg.p}</div></div>
-<div class="sec">🕐 운영시간</div>
-<div class="info-row"><div class="k">시간</div><div>${kg.t}</div></div>
-<div class="sec">👥 정원</div>
-<div class="stat-grid">
-<div class="stat-card"><div class="num">${kg.si}</div><div class="lbl">정원</div></div>
-<div class="stat-card"><div class="num">${kg.cl}</div><div class="lbl">학급수</div></div>
-</div>
-<div class="sec">📊 구분</div>
-<div class="chip ${kg.tp.includes('공립')?'pub':'pri'}">${kg.tp}</div>
-`;
+let html='<div class="sec">📍 위치정보</div><div class="info-row"><div class="k">주소</div><div>'+kg.a+'</div></div><div class="info-row"><div class="k">거리</div><div>'+dist.toFixed(1)+'km</div></div><div class="sec">📞 연락처</div><div class="info-row"><div class="k">전화</div><div>'+kg.p+'</div></div><div class="sec">🕐 운영시간</div><div class="info-row"><div class="k">시간</div><div>'+kg.t+'</div></div><div class="sec">👥 정원</div><div class="stat-grid"><div class="stat-card"><div class="num">'+kg.si+'</div><div class="lbl">정원</div></div><div class="stat-card"><div class="num">'+kg.cl+'</div><div class="lbl">학급수</div></div></div><div class="sec">📊 구분</div><div class="chip '+(kg.tp.includes('공립')?'pub':'pri')+'">'+kg.tp+'</div>';
 document.getElementById('tc-info').innerHTML=html;
-document.getElementById('tc-apply').innerHTML=`
-<form class="apply-form">
-<label>이름</label>
-<input type="text" placeholder="성명" required/>
-<label>전공</label>
-<select required><option>유아교육</option><option>아동복지</option><option>기타</option></select>
-<label>자격증</label>
-<input type="text" placeholder="예: 유치원정교사2급" required/>
-<label>경력</label>
-<input type="text" placeholder="년 개월" required/>
-<label>이력서</label>
-<textarea placeholder="자기소개" required></textarea>
-<button type="button" class="submit-btn" onclick="submitApply()">지원하기</button>
-</form>
-`;
+document.getElementById('tc-apply').innerHTML='<form class="apply-form"><label>이름</label><input type="text" placeholder="성명" required/><label>전공</label><select required><option>유아교육</option><option>아동복지</option><option>기타</option></select><label>자격증</label><input type="text" placeholder="예: 유치원정교사2급" required/><label>경력</label><input type="text" placeholder="년 개월" required/><label>이력서</label><textarea placeholder="자기소개" required></textarea><button type="button" class="submit-btn" onclick="submitApply()">지원하기</button></form>';
 panel.classList.remove('hidden');
 map.setView(kg.cp,def.zm);
 document.getElementById('list-panel').classList.remove('active');
